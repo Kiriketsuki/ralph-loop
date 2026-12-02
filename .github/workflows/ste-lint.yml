@@ -1,0 +1,21 @@
+name: STE Lint
+
+# STE lint module (opt-in). scripts/ci-modules.sh installs this caller. It
+# lints the PR text and the changed Markdown with kilint.
+
+on:
+    pull_request:
+        types: [opened, edited, synchronize, reopened]
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ste-lint-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    ste-lint:
+        uses: Kiriketsuki/kTemplate/.github/workflows/reusable-ste-lint.yml@v0.1.0
+        permissions:
+            contents: read

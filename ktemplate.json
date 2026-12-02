@@ -1,0 +1,86 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Kiriketsuki/kTemplate/v0.1.0/schemas/ktemplate.schema.json",
+  "v": 1,
+  "preset": "standard",
+  "templateRef": "v0.1.0",
+  "modules": {
+    "ci": {
+      "enabled": true,
+      "run": [],
+      "runsOn": "ubuntu-latest"
+    },
+    "release": {
+      "enabled": true,
+      "scheme": "calver"
+    },
+    "branching": "legacy-action",
+    "hierarchy": {
+      "enabled": true,
+      "skin": "legacy"
+    },
+    "harness": {
+      "enabled": false,
+      "agentsMd": {
+        "enabled": true,
+        "maxLines": 60
+      },
+      "fitness": {
+        "enabled": true,
+        "maxFileLines": 800,
+        "requireDenyList": false
+      },
+      "immutableVerifier": {
+        "enabled": true,
+        "code": [
+          "src/**",
+          "scripts/**"
+        ],
+        "verifier": [
+          "test/fixtures/**",
+          "**/*.golden",
+          "fitness/**"
+        ],
+        "approveLabel": "verifier-change-ok"
+      },
+      "testSizes": {
+        "enabled": true,
+        "small": {
+          "enabled": true,
+          "cmd": "npm run test:small",
+          "budgetSeconds": 10
+        },
+        "medium": {
+          "enabled": true,
+          "cmd": "npm run test:medium",
+          "select": "tia"
+        },
+        "large": {
+          "enabled": true,
+          "cmd": "npm run test:large"
+        }
+      },
+      "sim": true,
+      "entropySweep": {
+        "enabled": true,
+        "staleDays": 7
+      },
+      "adapters": {
+        "cos": true,
+        "t3Owner": true,
+        "skiss": true,
+        "kifune": true,
+        "kimemory": true
+      }
+    },
+    "steLint": "ci",
+    "docs": false,
+    "publish": {
+      "docker": false,
+      "npm": false
+    }
+  },
+  "keep": {
+    "files": [],
+    "remote": []
+  }
+}

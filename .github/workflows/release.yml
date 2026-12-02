@@ -1,0 +1,29 @@
+name: Release
+
+# Release module. scripts/ci-modules.sh installs this caller. A person pushes
+# a semver tag vX.Y.Z on main with scripts/release-tag.sh, and this run makes
+# the GitHub Release. Set the repo variable MOVE_MAJOR_TAG to true to keep a
+# moving vX tag for callers that pin @vX.
+
+on:
+    push:
+        tags:
+            - "v[0-9][0-9].[0-9]+.[0-9]+.[0-9]+"
+            - "v[0-9][0-9].[0-9]+.[0-9]+.[0-9]+[a-z]+"
+
+permissions:
+    contents: read
+
+concurrency:
+    group: release-${{ github.ref }}
+    cancel-in-progress: false
+
+jobs:
+    release:
+        uses: Kiriketsuki/kTemplate/.github/workflows/reusable-release.yml@v0.1.0
+        permissions:
+            contents: write
+            issues: write
+        with:
+            scheme: calver
+            move-major-tag: ${{ vars.MOVE_MAJOR_TAG == 'true' }}

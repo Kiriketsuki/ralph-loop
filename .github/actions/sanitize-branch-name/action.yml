@@ -1,0 +1,45 @@
+name: "Sanitize Branch Name"
+description: "Sanitizes an issue title for use as a branch name"
+inputs:
+    issue-number:
+        description: "Issue number"
+        required: true
+    issue-title:
+        description: "Issue title"
+        required: true
+    prefix:
+        description: "Branch prefix (e.g., epic, feature, task, bug, hotfix)"
+        required: true
+outputs:
+    branch-name:
+        description: "Sanitized branch name"
+        value: ${{ steps.sanitize.outputs.branch-name }}
+runs:
+    using: "composite"
+    steps:
+        - id: sanitize
+          shell: bash
+          # The inputs reach the script through env, never through ${{ }} in
+          # the script text. A title such as $(cmd) would run as a command.
+          env:
+              ISSUE_TITLE: ${{ inputs.issue-title }}
+              ISSUE_NUMBER: ${{ inputs.issue-number }}
+              PREFIX: ${{ inputs.prefix }}
+          # LC_ALL=C makes tr and sed work on bytes. The name then equals the
+          # output of the sKiss BranchName rule. ktemplate branch also drops the type prefix of a title.
+          run: |
+              export LC_ALL=C
+              SANITIZED_TITLE=$(printf '%s\n' "$ISSUE_TITLE" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]/-/g' | sed 's/--*/-/g' | sed 's/^-//;s/-$//')
+              BRANCH_NAME="${PREFIX}/${ISSUE_NUMBER}-${SANITIZED_TITLE}"
+
+              # Truncate branch name if too long (max 100 chars)
+              if [ ${#BRANCH_NAME} -gt 100 ]; then
+                BRANCH_NAME="${BRANCH_NAME:0:100}"
+                BRANCH_NAME=$(echo "$BRANCH_NAME" | sed 's/-*$//')
+                if [[ "$BRANCH_NAME" == "${PREFIX}/${ISSUE_NUMBER}" ]] || [[ "$BRANCH_NAME" == "${PREFIX}/${ISSUE_NUMBER}-" ]]; then
+                  BRANCH_NAME="${PREFIX}/${ISSUE_NUMBER}-issue"
+                fi
+              fi
+
+              echo "branch-name=$BRANCH_NAME" >> "$GITHUB_OUTPUT"
+              echo "Branch name: $BRANCH_NAME"
