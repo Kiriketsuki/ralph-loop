@@ -1,0 +1,36 @@
+name: CI
+
+# Core checks module. scripts/ci-modules.sh installs this caller. The job runs
+# the PR title check, the branch name check, actionlint and the repo check
+# command in one runner.
+
+on:
+    pull_request:
+        branches:
+            - main
+        # edited re-runs the title check after a title fix. The job condition
+        # below skips a body-only edit, so that edit starts no runner.
+        types: [opened, synchronize, reopened, edited]
+    push:
+        branches:
+            - main
+    # A merge queue runs the job on its temporary branch. The reusable workflow
+    # skips the PR title and branch steps there, so the job runs the check
+    # command only. With no queue, this trigger never fires.
+    merge_group:
+        types: [checks_requested]
+
+permissions:
+    contents: read
+
+# A PR body edit gets its own group, so its skipped run never cancels a real run.
+concurrency:
+    group: ci-${{ github.ref }}-${{ github.event.action == 'edited' && 'edited' || 'run' }}
+    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+    checks:
+        if: github.event.action != 'edited' || github.event.changes.title != null
+        uses: Kiriketsuki/kTemplate/.github/workflows/reusable-checks.yml@v0.1.0
+        permissions:
+            contents: read

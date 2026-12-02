@@ -1,0 +1,46 @@
+{
+  "v": 1,
+  "templateRef": "v0.1.0",
+  "modules": [
+    "branching=legacy-action",
+    "hierarchy",
+    "release"
+  ],
+  "files": {
+    ".github/actions/sanitize-branch-name/action.yml": {
+      "module": "branching",
+      "class": "owned",
+      "sha256": "814355fe3d9f63f5de579fb8a68dd14242dc7f17f5ad181539ba8c39b131e1cd"
+    },
+    ".github/workflows/ci.yml": {
+      "module": "ci",
+      "class": "owned",
+      "sha256": "599234b4fa5474366fdb807d5ce7541db7b6f53017193aabdb0fc03abb29f78e"
+    },
+    ".github/workflows/issue-branch-handler.yml": {
+      "module": "branching",
+      "class": "owned",
+      "sha256": "5ab784ae038917e06459344901d92ddb79126031122a1a71db1aa0b9656be5d6"
+    },
+    ".github/workflows/release.yml": {
+      "module": "release",
+      "class": "owned",
+      "sha256": "3752bac277f135f869863142e08eb21488d9b2423d62980536f353f4c7fcf01d"
+    },
+    ".github/workflows/ste-lint.yml": {
+      "module": "steLint",
+      "class": "owned",
+      "sha256": "26f3c19b7d84e18a5e3e791983dac70bf0617e0eaa08d676521919a70b7649f7"
+    },
+    "cliff.toml": {
+      "module": "release",
+      "class": "seeded",
+      "seedSha256": "7ae6d347431bd213d55fcb7cfa8ee641adc0b18d8806e5b68ce10e0778272002"
+    },
+    "hierarchy.json": {
+      "module": "hierarchy",
+      "class": "owned",
+      "sha256": "a3fe8ca8b2a934519ed21ef3154bd605e04d2347ec4c2a61bae7aed541c57ebb"
+    }
+  }
+}

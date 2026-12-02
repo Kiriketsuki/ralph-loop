@@ -1,0 +1,115 @@
+{
+  "v": 1,
+  "skin": "legacy",
+  "levels": {
+    "product": {
+      "name": "Product",
+      "store": "project"
+    },
+    "initiative": {
+      "name": "Initiative",
+      "store": "project",
+      "stages": [
+        "idea",
+        "shaping",
+        "bet",
+        "active",
+        "done"
+      ]
+    },
+    "saga": {
+      "name": "Saga",
+      "store": "project"
+    },
+    "repo": {
+      "name": "Repository",
+      "store": "repo"
+    },
+    "milestone": {
+      "name": "Milestone",
+      "store": "milestone"
+    },
+    "epic": {
+      "name": "Epic",
+      "store": "issue",
+      "label": "epic",
+      "branch": "optional",
+      "parents": [
+        "milestone"
+      ]
+    },
+    "feature": {
+      "name": "Feature",
+      "store": "issue",
+      "label": "feature",
+      "branch": "always",
+      "parents": [
+        "epic",
+        "milestone"
+      ]
+    },
+    "task": {
+      "name": "Task",
+      "store": "issue",
+      "label": "task",
+      "branch": "worktree",
+      "parents": [
+        "feature"
+      ]
+    },
+    "checklist": {
+      "name": "Checklist item",
+      "store": "tasklist"
+    }
+  },
+  "kinds": {
+    "bug": {
+      "name": "Bug",
+      "label": "bug",
+      "branch": "always",
+      "base": "main"
+    },
+    "hotfix": {
+      "name": "Hotfix",
+      "label": "hotfix",
+      "branch": "always",
+      "base": "main"
+    }
+  },
+  "labels": {
+    "epic": {
+      "color": "3e4b9e",
+      "description": "A body of work inside one milestone"
+    },
+    "feature": {
+      "color": "a2eeef",
+      "description": "The unit of one branch and one pull request"
+    },
+    "task": {
+      "color": "0075ca",
+      "description": "A step of a feature"
+    },
+    "bug": {
+      "color": "d73a4a",
+      "description": "A defect, fixed from main"
+    },
+    "hotfix": {
+      "color": "b60205",
+      "description": "An urgent fix, branched from main"
+    }
+  },
+  "commitTypes": [
+    "feat",
+    "fix",
+    "refactor",
+    "docs",
+    "test",
+    "chore",
+    "perf",
+    "ci",
+    "hotfix",
+    "release",
+    "epic",
+    "saga"
+  ]
+}

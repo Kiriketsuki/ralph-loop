@@ -6,7 +6,7 @@ body:
     - type: markdown
       attributes:
           value: |
-              Create a task to track a specific piece of work. Task branches bump the **Patch** version (4th digit: YY.X.Y.**Z**). The target branch will be rebased before merge to ensure a linear history.
+              Create a task to track a specific piece of work. No merge bumps a version. To release, a person runs `ktemplate release --dry-run` on `main` and pushes the calver tag that it prints. The target branch will be rebased before merge to ensure a linear history.
 
               Sub-issues (features or bugs) tracked inside a Task will automatically branch from the task branch.
 

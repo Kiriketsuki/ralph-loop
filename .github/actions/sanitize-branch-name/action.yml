@@ -25,8 +25,11 @@ runs:
               ISSUE_TITLE: ${{ inputs.issue-title }}
               ISSUE_NUMBER: ${{ inputs.issue-number }}
               PREFIX: ${{ inputs.prefix }}
+          # LC_ALL=C makes tr and sed work on bytes. The name then equals the
+          # output of the sKiss BranchName rule. ktemplate branch also drops the type prefix of a title.
           run: |
-              SANITIZED_TITLE=$(echo "$ISSUE_TITLE" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]/-/g' | sed 's/--*/-/g' | sed 's/^-//;s/-$//')
+              export LC_ALL=C
+              SANITIZED_TITLE=$(printf '%s\n' "$ISSUE_TITLE" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]/-/g' | sed 's/--*/-/g' | sed 's/^-//;s/-$//')
               BRANCH_NAME="${PREFIX}/${ISSUE_NUMBER}-${SANITIZED_TITLE}"
 
               # Truncate branch name if too long (max 100 chars)
@@ -38,5 +41,5 @@ runs:
                 fi
               fi
 
-              echo "branch-name=$BRANCH_NAME" >> $GITHUB_OUTPUT
+              echo "branch-name=$BRANCH_NAME" >> "$GITHUB_OUTPUT"
               echo "Branch name: $BRANCH_NAME"
