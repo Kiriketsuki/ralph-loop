@@ -6,7 +6,7 @@ body:
     - type: markdown
       attributes:
           value: |
-              Thanks for taking the time to suggest a new feature! Feature branches bump the **Minor** version (3rd digit: YY.X.**Y**.0). The target branch will be rebased before merge to ensure a linear history.
+              Thanks for taking the time to suggest a new feature! No merge bumps a version. To release, a person runs `ktemplate release --dry-run` on `main` and pushes the calver tag that it prints. The target branch will be rebased before merge to ensure a linear history.
 
               **Hierarchical Workflow**: If this feature belongs to a specific Epic, add it as a sub-issue to that Epic for automatic parent tracking.
 

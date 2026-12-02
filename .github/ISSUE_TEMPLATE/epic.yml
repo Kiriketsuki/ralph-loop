@@ -6,7 +6,7 @@ body:
     - type: markdown
       attributes:
           value: |
-              Epics are large initiatives that span multiple features within this repo. Epic branches target `main` and when merged bump the **Major** version (2nd digit: YY.**X**.0.0).
+              Epics are large initiatives that span multiple features within this repo. Epic branches target `main`. No merge bumps a version. To release, a person runs `ktemplate release --dry-run` on `main` and pushes the calver tag that it prints.
 
               Features and tasks tracked inside an Epic will automatically branch from the epic branch.
 
